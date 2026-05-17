@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loading...</title>
+<link rel="stylesheet" href="index js.js">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+    /* ห้ามลาก ห้ามเลือก */
+    user-select:none;
+    -webkit-user-select:none;
+
+    /* ห้ามกดค้างมือถือ */
+    -webkit-touch-callout:none;
+}
+
+body{
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+/* หน้าโหลด */
+.loading-screen{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:white;
+
+    overflow:hidden;
+}
+
+/* พื้นหลังเบลอ */
+.loading-screen::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:url('LLW.jpg') center center/cover no-repeat;
+
+    filter:blur(18px) brightness(1.1);
+
+    transform:scale(1.1);
+
+    z-index:-1;
+}
+
+/* โลโก้ */
+.logo{
+    width:220px;
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+
+    pointer-events:none;
+
+    animation:float 2s ease-in-out infinite;
+}
+
+/* โหลดดิ้ง */
+.loading-text{
+    margin-top:25px;
+
+    font-size:28px;
+    font-weight:bold;
+
+    color:#222;
+
+    animation:textFloat 2s ease-in-out infinite;
+}
+
+/* วงกลมโหลด */
+.loader{
+    width:50px;
+    height:50px;
+
+    margin-top:25px;
+
+    border:5px solid rgba(255,255,255,0.4);
+    border-top:5px solid #222;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+/* เด้งโลโก้ */
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* เด้งข้อความ */
+@keyframes textFloat{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* หมุนโหลด */
+@keyframes spin{
+    0%{
+        transform:rotate(0deg);
+    }
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* รองรับมือถือ */
+@media(max-width:600px){
+
+    .logo{
+        width:160px;
+        height:160px;
+    }
+
+    .loading-text{
+        font-size:22px;
+    }
+
+    .loader{
+        width:40px;
+        height:40px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="loading-screen">
+
+    <!-- โลโก้ -->
+    <img src="LLW.jpg" class="logo" draggable="false">
+
+    <!-- ข้อความ -->
+    <div class="loading-text">
+        Loading...
+    </div>
+
+    <!-- วงโหลด -->
+    <div class="loader"></div>
+
+</div>
+
+<script>
+
+/* ห้ามคลิกขวา */
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+/* เวลาโหลด */
+setTimeout(() => {
+
+    window.location.href = "home.html";
+
+}, 5000);
+
+</script>
+
+</body>
+</html>
